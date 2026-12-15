@@ -45,7 +45,6 @@ export default function LoginPage() {
   const [generalError, setGeneralError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // Handle input changes.
   function handleChange(field: keyof LoginForm, value: string) {
     setForm((previous) => ({
       ...previous,
@@ -60,7 +59,6 @@ export default function LoginPage() {
     setGeneralError("");
   }
 
-  // Validate form.
   function validateForm(): boolean {
     const errors: FieldErrors = {};
 
@@ -87,18 +85,17 @@ export default function LoginPage() {
   // Redirect based on account role.
   function redirectByRole(role: UserRole) {
     const routes: Record<UserRole, string> = {
-      MEMBER: "/dashboard",
-      ADMIN: "/admin",
-      CASHIER: "/cashier",
-      EMPLOYEE: "/employee",
-      INSTRUCTOR: "/instructor",
+      MEMBER: "/member/dashboard",
+      ADMIN: "/admin/dashboard",
+      CASHIER: "/cashier/dashboard",
+      EMPLOYEE: "/employee/dashboard",
+      INSTRUCTOR: "/instructor/dashboard",
     };
 
     router.replace(routes[role]);
     router.refresh();
   }
 
-  // Submit login.
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -143,7 +140,6 @@ export default function LoginPage() {
     }
   }
 
-  // Shared input styling.
   const inputClass = (field: keyof LoginForm) =>
     `h-12 w-full rounded-lg border bg-white px-4 text-base text-gray-900 placeholder:text-gray-400 outline-none transition focus:ring-2 ${
       fieldErrors[field]

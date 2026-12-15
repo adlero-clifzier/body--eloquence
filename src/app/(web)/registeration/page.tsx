@@ -184,7 +184,7 @@ export default function RegisterPage() {
         `Registration successful!\n\nYour Person ID is: ${data.person_ID}\n\nPlease save this ID for future reference.`,
       );
 
-      router.push("/dashboard");
+      router.push("/login");
       router.refresh();
     } catch {
       setGeneralError("Unable to connect to the server. Please try again.");
